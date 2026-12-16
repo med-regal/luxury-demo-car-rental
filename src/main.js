@@ -81,7 +81,7 @@ function step() {
     <button class="btn" type="button" id="next">Review</button>`;
   if (bk.step === 2) body.innerHTML = `<h3>Confirm reservation</h3><div class="sum"><div><span>${bk.car.name}</span><span>${eur(bk.car.price)} × ${days()}</span></div>
     ${bk.extras.map((k) => `<div><span>${extras[k][0]}</span><span>${eur(extras[k][1] * (k === 'chauffeur' ? days() : 1))}</span></div>`).join('')}
-    <div><span>Pick-up</span><span>${bk.place}</span></div><div class="t"><span>Total</span><span>${eur(total())}</span></div></div>
+    <div><span>Pick-up</span><span>${bk.place}</span></div><div><span>Refundable deposit (hold)</span><span>${eur(bk.car.price > 1000 ? 5000 : 2000)}</span></div><div><span>Included</span><span>Insurance · 250 km/day · VAT</span></div><div class="t"><span>Total</span><span>${eur(total())}</span></div></div>
     <button class="btn" type="button" id="next">Confirm booking</button><p class="muted small">Demo only — no payment is taken.</p>`;
   if (bk.step === 3) {
     const ref = 'AUR-' + Math.floor(4900 + Math.random() * 999);
@@ -111,3 +111,5 @@ function renderAdmin() {
 $('#adminTable').addEventListener('change', (e) => { const b = bookings(); b[+e.target.dataset.i].status = e.target.value; save(b); });
 const route = () => { $('#admin').hidden = location.hash !== '#admin'; if (!$('#admin').hidden) { renderAdmin(); $('#admin').scrollIntoView(); } };
 addEventListener('hashchange', route); route(); observeReveals();
+$('#news').addEventListener('submit', (e) => { e.preventDefault(); $('#nlOk').hidden = false; e.target.reset(); });
+observeReveals();
