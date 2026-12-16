@@ -32,12 +32,7 @@ html{background:#0b0b0c;color:#f3ede2}body{margin:0}
     <p class="lede">From a Dacia Logan to a Mercedes G-Class — a real Moroccan fleet, transparent prices in dirhams, and delivery to any airport, hotel or riad. Step inside any car before you book.</p>
     <div class="cta"><a class="btn" href="#fleet">Explore the fleet</a><a class="btn ghost" href="#experience">The experience</a></div>
   </div>
-  <div class="stage" id="stage" aria-label="Interactive 3D car. Drag to rotate.">
-    <div class="poster" id="poster"></div>
-    <canvas id="gl" hidden></canvas>
-    <button class="stage-hint" id="stageBtn" type="button">Drag to rotate · tap to load 3D</button>
-  </div>
-  <ul class="swatches" id="swatches" aria-label="Paint colour"></ul>
+  <figure class="herophoto"><div id="heroPic" class="hp"></div><figcaption><div><b id="heroName"></b><span id="heroPrice"></span></div><button type="button" class="btn btn-sm" id="heroInside">◉ Step inside</button></figcaption></figure>
 </section>
 
 <section class="search reveal" aria-label="Search the fleet">
@@ -102,6 +97,7 @@ html{background:#0b0b0c;color:#f3ede2}body{margin:0}
     <details><summary>Can I cancel or change my booking?</summary><p>Free changes and cancellation up to 48 hours before pick-up.</p></details>
   </div>
 </section>
+<section class="band" id="ksarband" aria-label="Morocco"><div id="ksarPic"></div><div class="band-copy reveal"><p class="eyebrow">Made for Moroccan roads</p><h2>From the Atlas to the Atlantic.</h2><p class="lede">Ouarzazate, Aït Benhaddou, Essaouira, Chefchaouen — every car is serviced, insured and ready for long distances.</p></div></section>
 <section class="section dark" id="locations">
   <div class="section-head reveal"><p class="eyebrow">Locations</p><h2>Wherever you land.</h2></div>
   <div class="trio"><article class="reveal"><h3>Casablanca</h3><p>Mohammed V Airport · Anfa · Marina</p></article><article class="reveal"><h3>Marrakech</h3><p>Menara Airport · Hivernage · Palmeraie</p></article><article class="reveal"><h3>Tanger &amp; Agadir</h3><p>Ibn Battouta · Al Massira · Marina · Taghazout</p></article><article class="reveal"><h3>Fès &amp; Rabat</h3><p>Fès–Saïs · Rabat–Salé · Médina · Agdal</p></article></div>
@@ -130,6 +126,7 @@ html{background:#0b0b0c;color:#f3ede2}body{margin:0}
 </main>
 
 <form class="news" id="news"><label for="nl">Private offers &amp; new arrivals</label><div><input id="nl" type="email" placeholder="Your email" required autocomplete="email"><button class="btn btn-sm" type="submit">Subscribe</button></div><p class="ok" id="nlOk" hidden>Welcome — first offer on its way.</p></form>
+<details class="credits"><summary>Photo credits</summary><ul id="credits"></ul></details>
 <footer class="footer"><div>AURELIA<span class="muted"> Prestige Car Rental</span></div><div class="muted small">© 2026 Demo site · Prices indicative · <a href="#top">Back to top</a></div></footer>
 
 <dialog id="booking" aria-labelledby="bkTitle">

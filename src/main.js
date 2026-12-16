@@ -2,6 +2,7 @@ import '@fontsource/cormorant-garamond/latin-500.css';
 import '@fontsource-variable/inter/wght.css';
 import './style.css';
 import { cars, seedBookings, cities } from './data.js';
+import { photo, creditList } from './img.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const eur = (n) => n.toLocaleString('en-US') + ' MAD';
@@ -10,40 +11,13 @@ const bookings = () => JSON.parse(localStorage.getItem(KEY) || 'null') || seedBo
 const save = (b) => localStorage.setItem(KEY, JSON.stringify(b));
 
 // Stylised SVG car (no image requests, zero CLS)
-const BODY = {
-  hatch: { b: 'M42 112c0-14 6-20 22-24l46-10c14-22 38-32 76-32 40 0 66 10 86 30l34 8c16 4 26 12 26 28z', w: ['M122 76c12-16 30-24 62-24l4 26z', 'M196 52c34 0 54 8 70 26l-70 0z'], x: [112, 306], r: 21, h: 132 },
-  sedan: { b: 'M30 112c0-14 8-20 24-24l60-10c16-20 40-30 82-30 40 0 66 8 88 28l50 10c18 4 28 12 28 26z', w: ['M128 78c14-16 34-24 68-24l2 24z', 'M206 54c34 0 56 8 74 24l-74 0z'], x: [108, 318], r: 21, h: 132 },
-  suv: { b: 'M32 116c0-16 8-22 24-26l46-8 14-26c10-14 30-20 84-20 54 0 80 6 94 24l10 22 38 8c14 4 22 12 22 26z', w: ['M128 80l12-22c8-6 22-10 54-10l2 32z', 'M206 48c40 0 62 6 76 18l10 14-86 0z'], x: [110, 310], r: 24, h: 134 },
-  coupe: { b: 'M30 112c0-12 10-20 28-24l66-10c20-20 54-30 92-28 34 2 62 16 80 32l48 10c16 4 26 12 26 20z', w: ['M134 78c18-16 40-22 72-22l2 22z', 'M214 56c30 4 50 14 62 22l-62 0z'], x: [110, 316], r: 22, h: 132 },
-};
-const carSvg = (c, body = 'hatch', uid = '') => { const B = BODY[body] || BODY.hatch, id = 'g' + uid + c.slice(1);
-  return `<svg viewBox="0 0 400 160" role="img" aria-label="${body}" fill="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient><linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-  <ellipse cx="205" cy="${B.h + 8}" rx="170" ry="8" fill="#000" opacity=".55"/><path d="${B.b}" fill="url(#${id})" stroke="#fff" stroke-opacity=".18"/>
-  ${B.w.map((d) => `<path d="${d}" fill="#0a1018" opacity=".92"/>`).join('')}<path d="${B.b}" fill="url(#${id}s)" opacity=".5" style="mix-blend-mode:overlay"/>
-  <rect x="${B.x[1] + 44}" y="92" width="20" height="6" rx="3" fill="#fff6d8"/><rect x="${B.x[0] - 74}" y="94" width="14" height="6" rx="3" fill="#ff3b3b"/>
-  ${B.x.map((x) => `<circle cx="${x}" cy="${B.h - 20}" r="${B.r + 3}" fill="#0b0b0c"/><circle cx="${x}" cy="${B.h - 20}" r="${B.r - 6}" fill="#cfd2d8"/><circle cx="${x}" cy="${B.h - 20}" r="${B.r - 13}" fill="#3a3d44"/>`).join('')}</svg>`; };
-
-// ---------- Hero: poster first, 3D lazily ----------
-const stage = $('#stage'), poster = $('#poster'), canvas = $('#gl'), btn = $('#stageBtn');
-let color = '#b3121f', api = null, loading = null;
-poster.innerHTML = carSvg(color, 'hatch', 'h');
-const swatches = [['#b3121f', 'Red'], ['#1f3a5f', 'Blue'], ['#d9d9dc', 'Silver'], ['#0e5c4a', 'Green'], ['#e2882f', 'Orange']];
-$('#swatches').innerHTML = swatches.map(([c, n], i) => `<li><button type="button" style="background:${c}" aria-label="${n}" aria-pressed="${i === 0}" data-c="${c}"></button></li>`).join('');
-$('#swatches').addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) return;
-  color = b.dataset.c; document.querySelectorAll('#swatches button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-  poster.innerHTML = carSvg(color, 'hatch', 'h'); api?.setColor(color);
-});
-const lowPower = () => matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection?.saveData || (navigator.hardwareConcurrency || 4) < 3;
-function load3d() {
-  return loading ||= import('./car3d.js').then(({ createCar }) => {
-    api = createCar(canvas, color); canvas.hidden = false; poster.classList.add('off'); btn.textContent = 'Drag to rotate'; api.start(); return api;
-  }).catch(() => { loading = null; });
-}
-btn.addEventListener('click', load3d);
-new IntersectionObserver(([e]) => {
-  if (e.isIntersecting) { if (!api && !lowPower()) load3d(); api?.start(); } else api?.stop();
-}, { threshold: 0.25 }).observe(stage);
+// ---------- Hero: real photo; "Step inside" opens the 3D cabin of the featured car ----------
+const heroCar = cars.find((c) => c.id === 'evoque');
+$('#heroPic').innerHTML = photo('evoque', 'Range Rover Evoque', '(max-width:900px) 94vw, 52vw', true);
+$('#ksarPic').innerHTML = photo('ksar', 'Aït Benhaddou, Morocco', '100vw');
+$('#heroName').textContent = heroCar.name;
+$('#heroInside').addEventListener('click', () => openInside(heroCar));
+$('#heroPrice').textContent = eur(heroCar.price) + ' / day';
 
 // ---------- Reveal ----------
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
@@ -63,7 +37,7 @@ function render() {
   $('#count').textContent = `${list.length} vehicle${list.length === 1 ? '' : 's'} · ${days()} day${days() > 1 ? 's' : ''}`;
   $('#grid').innerHTML = list.map((c) => {
     const ok = free(c);
-    return `<article class="card car reveal ${ok ? '' : 'unavail'}"><div class="pic">${carSvg(c.color, c.body, c.id)}<button type="button" class="inbtn" data-inside="${c.id}" aria-label="See inside ${c.name}">◉ See inside</button></div><div class="body"><div class="cat">${c.cat}</div><h3>${c.name}</h3>
+    return `<article class="card car reveal ${ok ? '' : 'unavail'}"><div class="pic">${photo(c.id, c.name)}<button type="button" class="inbtn" data-inside="${c.id}" aria-label="See inside ${c.name}">◉ See inside</button></div><div class="body"><div class="cat">${c.cat}</div><h3>${c.name}</h3>
     <ul class="spec"><li>${c.trans}</li><li>${c.fuel}</li><li>${c.seats} seats</li><li>${c.bags} bags</li></ul>
     <div class="row"><div class="price"><b>${eur(c.price)}</b> <span>/ day</span></div>${ok ? `<button class="btn btn-sm" data-book="${c.id}">Book</button>` : '<span class="tag">Unavailable</span>'}</div></div></article>`;
   }).join('') || '<p class="muted">No vehicle matches. Try widening your filters.</p>';
@@ -145,3 +119,6 @@ document.querySelector('.in-views').addEventListener('click', (e) => { const v =
 $('#inBook').addEventListener('click', () => { const c = insCar; closeInside(); if (free(c)) openBooking(c); });
 // Deep link: #inside-clio5 opens that car's cabin directly (handy for sharing demos)
 { const m = location.hash.match(/^#inside-(\w+)/); const c = m && cars.find((x) => x.id === m[1]); if (c) openInside(c); }
+
+// ---------- Photo credits (free-licence images) ----------
+$('#credits').innerHTML = creditList().map((c) => `<li><a href="${c.page}" target="_blank" rel="noopener">${c.title.replace(/_/g, ' ').slice(0, 60)}</a> · ${c.author || 'Wikimedia Commons'} · ${c.license}</li>`).join('');

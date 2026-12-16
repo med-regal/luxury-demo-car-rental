@@ -104,3 +104,18 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
 .in-info{position:absolute;left:1.2rem;bottom:4.6rem;max-width:min(520px,80%);background:#0b0b0ce6;border:1px solid var(--line);padding:.9rem 1.2rem;display:grid;gap:.2rem;font-size:.92rem}.in-info b{color:var(--gold);font-family:var(--serif);font-size:1.3rem;font-weight:500}.in-info span{color:#cfc8ba}
 .in-views{position:absolute;left:1.2rem;bottom:1rem;display:flex;gap:.5rem;flex-wrap:wrap}.in-views button{background:#0b0b0ce6;border:1px solid var(--line);color:var(--ink);padding:.55rem 1rem;font:inherit;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}.in-views button:hover{border-color:var(--gold);color:var(--gold)}
 .in-book{position:absolute;right:1.2rem;bottom:1rem}
+.car .pic{aspect-ratio:3/2;overflow:hidden;padding:0;display:block;background:#17171a}
+.car .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.car:hover .pic img{transform:scale(1.05)}
+.herophoto{position:relative;margin:0;align-self:center}
+.hp{aspect-ratio:3/2;overflow:hidden;border:1px solid var(--line);box-shadow:0 50px 80px -40px #000}
+.hp img{width:100%;height:100%;object-fit:cover;display:block}
+.herophoto figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.2rem;background:linear-gradient(0deg,#000d,#0000)}
+.herophoto figcaption div{display:grid}.herophoto b{font-family:var(--serif);font-size:1.6rem;font-weight:500}.herophoto span{color:var(--gold);font-size:.8rem;letter-spacing:.1em}
+.hero{grid-template-columns:1fr 1.1fr}
+.credits{padding:1.2rem clamp(1rem,5vw,4rem);border-top:1px solid var(--line);color:var(--mute);font-size:.8rem}.credits summary{cursor:pointer;letter-spacing:.14em;text-transform:uppercase}.credits ul{columns:2;gap:2rem;padding-left:1rem;margin:1rem 0 0}.credits a{text-decoration:underline}
+@media(max-width:700px){.credits ul{columns:1}}
+.band{position:relative;min-height:420px;display:grid;align-items:center;overflow:hidden}
+#ksarPic{position:absolute;inset:0}#ksarPic img{width:100%;height:100%;object-fit:cover;display:block}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0cf0,#0b0b0c80 55%,#0b0b0c10)}
+.band-copy{position:relative;z-index:1;padding:4rem clamp(1rem,5vw,4rem);max-width:640px}.band-copy h2{font-size:clamp(2.2rem,5vw,4rem);margin-bottom:1rem}
