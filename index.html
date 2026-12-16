@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AURELIA — Prestige Car Rental</title>
+<meta name="description" content="Rent exceptional cars. Chauffeur-grade service, delivered to your door.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+/* Critical CSS: first paint without waiting for the bundle */
+html{background:#0b0b0c;color:#f3ede2}body{margin:0}
+.hero{min-height:100svh;display:grid;place-items:center}
+</style>
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Aurelia home">AURELIA<span>Prestige</span></a>
+  <nav aria-label="Primary">
+    <a href="#fleet">Fleet</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="#admin" class="muted">Admin</a>
+  </nav>
+  <a class="btn btn-sm" href="#fleet">Reserve</a>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Introduction">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="eyebrow">Location de voitures · Casablanca · Marrakech · Fès</p>
+    <h1>Drive the <em>extraordinary.</em></h1>
+    <p class="lede">A curated fleet of the world's finest automobiles, delivered to your hotel, riad or runway — with the quiet attention of a private concierge.</p>
+    <div class="cta"><a class="btn" href="#fleet">Explore the fleet</a><a class="btn ghost" href="#experience">The experience</a></div>
+  </div>
+  <div class="stage" id="stage" aria-label="Interactive 3D car. Drag to rotate.">
+    <div class="poster" id="poster"></div>
+    <canvas id="gl" hidden></canvas>
+    <button class="stage-hint" id="stageBtn" type="button">Drag to rotate · tap to load 3D</button>
+  </div>
+  <ul class="swatches" id="swatches" aria-label="Paint colour"></ul>
+</section>
+
+<section class="search reveal" aria-label="Search the fleet">
+  <form id="searchForm" class="searchbar" autocomplete="off">
+    <label>Pick-up<input type="date" id="from" required></label>
+    <label>Return<input type="date" id="to" required></label>
+    <label>Category
+      <select id="cat"><option value="all">All categories</option><option>Supercar</option><option>Grand Tourer</option><option>SUV</option><option>Sedan</option><option>Convertible</option></select>
+    </label>
+    <label>Max / day <output id="priceOut">€1,500</output>
+      <input type="range" id="price" min="200" max="1500" step="50" value="1500">
+    </label>
+    <button class="btn" type="submit">Search</button>
+  </form>
+</section>
+
+<section class="section" id="fleet" aria-labelledby="fleetTitle">
+  <div class="section-head reveal"><p class="eyebrow">The Collection</p><h2 id="fleetTitle">Our fleet</h2><p id="count" class="muted" aria-live="polite"></p></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="section dark" id="experience">
+  <div class="section-head reveal"><p class="eyebrow">The Aurelia standard</p><h2>Seamless, <em>from first call to last mile.</em></h2></div>
+  <div class="trio">
+    <article class="reveal"><span class="num">01</span><h3>Delivered to you</h3><p>Your car arrives detailed, fuelled and briefed — at any address, airport or marina.</p></article>
+    <article class="reveal"><span class="num">02</span><h3>Fully insured</h3><p>Comprehensive cover and 24/7 roadside assistance are included in every rate.</p></article>
+    <article class="reveal"><span class="num">03</span><h3>Chauffeur on request</h3><p>Prefer to be driven? Our discreet professional drivers are one tap away.</p></article>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="contact">
+    <div class="reveal"><p class="eyebrow">Concierge</p><h2>Speak with us.</h2>
+      <p class="lede">Bespoke itineraries, long-term leases, wedding fleets. We reply within the hour.</p>
+      <ul class="info"><li>+212 5 22 00 00 00</li><li>concierge@aurelia.example</li><li>Bd d'Anfa, Casablanca</li></ul></div>
+    <form class="card form reveal" id="contactForm">
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Message<textarea name="msg" rows="4" required></textarea></label>
+      <button class="btn" type="submit">Send message</button>
+      <p class="ok" id="contactOk" hidden>Thank you — your concierge will be in touch shortly.</p>
+    </form>
+  </div>
+</section>
+
+<section class="section" id="admin" hidden>
+  <div class="section-head"><p class="eyebrow">Back office · demo</p><h2>Bookings</h2></div>
+  <div class="tablewrap"><table id="adminTable"><thead><tr><th>Ref</th><th>Guest</th><th>Car</th><th>Dates</th><th>Total</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+  <p class="muted small">Mock data stored in your browser only. New reservations appear here instantly.</p>
+</section>
+</main>
+
+<footer class="footer"><div>AURELIA<span class="muted"> Prestige Car Rental</span></div><div class="muted small">© 2026 Demo site · Prices indicative · <a href="#top">Back to top</a></div></footer>
+
+<dialog id="booking" aria-labelledby="bkTitle">
+  <form method="dialog" class="bk" id="bkForm">
+    <button type="button" class="x" id="bkClose" aria-label="Close">×</button>
+    <ol class="steps" id="steps"><li>Trip</li><li>Driver</li><li>Confirm</li></ol>
+    <div id="bkBody"></div>
+  </form>
+</dialog>
+</body>
+</html>
