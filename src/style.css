@@ -87,3 +87,20 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
 .news{display:grid;gap:.8rem;justify-items:center;padding:3.5rem 1rem;border-top:1px solid var(--line);text-align:center}.news div{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}.news input{background:#0b0b0c;border:1px solid var(--line);color:var(--ink);padding:.8rem 1rem;min-width:260px;font:inherit}
 .wa{position:fixed;right:1.2rem;bottom:1.2rem;z-index:15;background:#25d366;color:#07210f;font-weight:600;font-size:.78rem;letter-spacing:.08em;padding:.8rem 1.1rem;border-radius:999px;box-shadow:0 8px 24px #0008}
 .sticky-cta{display:none}@media(max-width:700px){.sticky-cta{display:block;position:fixed;left:1rem;bottom:1rem;z-index:14;background:var(--gold);color:#17130b;padding:.8rem 1.2rem;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}}
+
+.searchbar{grid-template-columns:repeat(5,1fr) auto}
+@media(max-width:1000px){.searchbar{grid-template-columns:1fr 1fr}}
+.brands{display:flex;gap:2.2rem;flex-wrap:wrap;justify-content:center;padding:2.4rem clamp(1rem,5vw,4rem) 0;font-family:var(--serif);font-size:1.3rem;letter-spacing:.14em;color:#6f6a60;text-transform:uppercase}
+.car .pic{position:relative;background:radial-gradient(70% 70% at 50% 60%,#3b3b42,#17171a)}
+.inbtn{position:absolute;right:.8rem;bottom:.8rem;background:#0b0b0cd9;color:var(--ink);border:1px solid var(--gold);padding:.45rem .9rem;font:inherit;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(4px);transition:background .25s,color .25s}
+.inbtn:hover{background:var(--gold);color:#17130b}
+.insidedlg{width:min(1200px,96vw);height:min(760px,92vh);max-height:none;overflow:hidden}
+.in-wrap{position:relative;width:100%;height:100%;background:#000}.in-wrap canvas{width:100%;height:100%;display:block;cursor:grab}
+.in-ov{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hs{position:absolute;left:0;top:0;pointer-events:auto;background:none;border:0;color:#fff;display:flex;align-items:center;gap:.5rem;cursor:pointer;margin:-14px 0 0 -14px;font:inherit}
+.hs i{width:28px;height:28px;border-radius:50%;background:#c9a96acc;border:2px solid #fff;display:block;animation:pulse 2s infinite}.hs span{background:#000b;padding:.25rem .6rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #c9a96a99}100%{box-shadow:0 0 0 16px #c9a96a00}}
+.in-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:1rem 1.4rem;background:linear-gradient(#000c,#0000)}.in-top h3{font-size:2rem}.in-top .x{position:static}
+.in-info{position:absolute;left:1.2rem;bottom:4.6rem;max-width:min(520px,80%);background:#0b0b0ce6;border:1px solid var(--line);padding:.9rem 1.2rem;display:grid;gap:.2rem;font-size:.92rem}.in-info b{color:var(--gold);font-family:var(--serif);font-size:1.3rem;font-weight:500}.in-info span{color:#cfc8ba}
+.in-views{position:absolute;left:1.2rem;bottom:1rem;display:flex;gap:.5rem;flex-wrap:wrap}.in-views button{background:#0b0b0ce6;border:1px solid var(--line);color:var(--ink);padding:.55rem 1rem;font:inherit;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}.in-views button:hover{border-color:var(--gold);color:var(--gold)}
+.in-book{position:absolute;right:1.2rem;bottom:1rem}

@@ -27,9 +27,9 @@ html{background:#0b0b0c;color:#f3ede2}body{margin:0}
 <section class="hero" aria-label="Introduction">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-copy">
-    <p class="eyebrow">Location de voitures · Casablanca · Marrakech · Fès</p>
-    <h1>Drive the <em>extraordinary.</em></h1>
-    <p class="lede">A curated fleet of the world's finest automobiles, delivered to your hotel, riad or runway — with the quiet attention of a private concierge.</p>
+    <p class="eyebrow">Location de voitures · Casablanca · Marrakech · Tanger · Agadir · Fès</p>
+    <h1>Every road in Morocco, <em>your way.</em></h1>
+    <p class="lede">From a Dacia Logan to a Mercedes G-Class — a real Moroccan fleet, transparent prices in dirhams, and delivery to any airport, hotel or riad. Step inside any car before you book.</p>
     <div class="cta"><a class="btn" href="#fleet">Explore the fleet</a><a class="btn ghost" href="#experience">The experience</a></div>
   </div>
   <div class="stage" id="stage" aria-label="Interactive 3D car. Drag to rotate.">
@@ -45,17 +45,19 @@ html{background:#0b0b0c;color:#f3ede2}body{margin:0}
     <label>Pick-up<input type="date" id="from" required></label>
     <label>Return<input type="date" id="to" required></label>
     <label>Category
-      <select id="cat"><option value="all">All categories</option><option>Supercar</option><option>Grand Tourer</option><option>SUV</option><option>Sedan</option><option>Convertible</option></select>
+      <select id="cat"><option value="all">All categories</option><option>Economy</option><option>Compact</option><option>SUV</option><option>Premium</option><option>Electric</option><option>Luxury</option></select>
     </label>
-    <label>Max / day <output id="priceOut">€1,500</output>
-      <input type="range" id="price" min="200" max="1500" step="50" value="1500">
+    <label>Fuel<select id="fuel"><option value="all">Any fuel</option><option>Diesel</option><option>Petrol</option><option>Electric</option></select></label>
+    <label>Max / day <output id="priceOut">Any</output>
+      <input type="range" id="price" min="300" max="2000" step="50" value="2000">
     </label>
     <button class="btn" type="submit">Search</button>
   </form>
 </section>
 
+<div class="brands reveal" aria-label="Brands"><span>Dacia</span><span>Renault</span><span>Peugeot</span><span>Volkswagen</span><span>Hyundai</span><span>Cupra</span><span>BYD</span><span>BMW</span><span>Mercedes-Benz</span><span>Range Rover</span></div>
 <ul class="trust reveal" aria-label="Rental terms">
-  <li><b>From €420</b><span>per day, all-inclusive</span></li><li><b>Age 25+</b><span>licence held 2 years</span></li><li><b>€0 hidden fees</b><span>insurance &amp; unlimited km*</span></li><li><b>Free change</b><span>up to 48h before pick-up</span></li>
+  <li><b>From 300 MAD</b><span>per day, insurance included</span></li><li><b>Age 25+</b><span>licence held 2 years</span></li><li><b>0 hidden fees</b><span>insurance &amp; unlimited km*</span></li><li><b>Free change</b><span>up to 48h before pick-up</span></li>
 </ul>
 
 <section class="section" id="fleet" aria-labelledby="fleetTitle">
@@ -93,16 +95,16 @@ html{background:#0b0b0c;color:#f3ede2}body{margin:0}
   <div class="section-head reveal"><p class="eyebrow">Good to know</p><h2>Frequently asked</h2></div>
   <div class="faq reveal">
     <details><summary>What do I need to rent?</summary><p>A valid driving licence held for at least two years, a passport or ID, and a credit card in the main driver's name for the refundable deposit.</p></details>
-    <details><summary>How much is the deposit?</summary><p>From €1,000 to €5,000 depending on the car. It is a hold, not a charge, released within 7 days of return.</p></details>
-    <details><summary>Is insurance included?</summary><p>Comprehensive cover is included. Zero-excess cover is available for €40 / day.</p></details>
-    <details><summary>Can I add a second driver or a chauffeur?</summary><p>Yes — additional drivers are free; a professional chauffeur is €250 / day.</p></details>
-    <details><summary>What is the mileage allowance?</summary><p>250 km per day included. Additional kilometres are charged at €2 / km. *Unlimited-km plans on request.</p></details>
+    <details><summary>How much is the deposit?</summary><p>From 3,000 to 15,000 MAD depending on the car (50,000 MAD for the G-Class). It is a hold, not a charge, released within 7 days of return.</p></details>
+    <details><summary>Is insurance included?</summary><p>Comprehensive cover is included. Zero-excess cover is available for 120 MAD / day.</p></details>
+    <details><summary>Can I add a second driver or a chauffeur?</summary><p>Yes — additional drivers are free; a professional chauffeur is 800 MAD / day.</p></details>
+    <details><summary>What is the mileage allowance?</summary><p>250 km per day included. Additional kilometres are charged at 3 MAD / km. *Unlimited-km plans on request.</p></details>
     <details><summary>Can I cancel or change my booking?</summary><p>Free changes and cancellation up to 48 hours before pick-up.</p></details>
   </div>
 </section>
 <section class="section dark" id="locations">
   <div class="section-head reveal"><p class="eyebrow">Locations</p><h2>Wherever you land.</h2></div>
-  <div class="trio"><article class="reveal"><h3>Casablanca</h3><p>Mohammed V Airport · Anfa · Marina</p></article><article class="reveal"><h3>Marrakech</h3><p>Menara Airport · Hivernage · Palmeraie</p></article><article class="reveal"><h3>Fès</h3><p>Fès–Saïs Airport · Médina · Ville Nouvelle</p></article></div>
+  <div class="trio"><article class="reveal"><h3>Casablanca</h3><p>Mohammed V Airport · Anfa · Marina</p></article><article class="reveal"><h3>Marrakech</h3><p>Menara Airport · Hivernage · Palmeraie</p></article><article class="reveal"><h3>Tanger &amp; Agadir</h3><p>Ibn Battouta · Al Massira · Marina · Taghazout</p></article><article class="reveal"><h3>Fès &amp; Rabat</h3><p>Fès–Saïs · Rabat–Salé · Médina · Agdal</p></article></div>
 </section>
 
 <section class="section" id="contact">
@@ -136,6 +138,14 @@ html{background:#0b0b0c;color:#f3ede2}body{margin:0}
     <ol class="steps" id="steps"><li>Trip</li><li>Driver</li><li>Confirm</li></ol>
     <div id="bkBody"></div>
   </form>
+</dialog>
+<dialog id="inside" class="insidedlg" aria-label="Interior view">
+  <div class="in-wrap"><canvas id="cabin"></canvas><div class="in-ov" id="inOv"></div>
+    <div class="in-top"><div><p class="eyebrow" id="inCat"></p><h3 id="inName"></h3></div><button type="button" class="x" id="inClose" aria-label="Close">×</button></div>
+    <div class="in-info" id="inInfo">Drag to look around · tap a hotspot</div>
+    <div class="in-views"><button type="button" data-v="driver">Driver</button><button type="button" data-v="passenger">Passenger</button><button type="button" data-v="rear">Rear seats</button><button type="button" data-v="back">Look back</button></div>
+    <button class="btn in-book" type="button" id="inBook">Book this car</button>
+  </div>
 </dialog>
 <a class="wa" href="https://wa.me/212500000000?text=Hello%20Aurelia%2C%20I%27d%20like%20to%20rent%20a%20car" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
 <a class="sticky-cta" href="#fleet">Reserve now</a>
