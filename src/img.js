@@ -6,3 +6,4 @@ export const photo = (id, alt, sizes = '(max-width:700px) 92vw, 380px', eager = 
   return `<img src="/img/${id}-${w[1]}.webp" srcset="${w.map((x) => `/img/${id}-${x}.webp ${x}w`).join(', ')}" sizes="${sizes}" width="${w[1]}" height="${h(w[1])}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 };
 export const creditList = () => Object.entries(credits).map(([id, c]) => ({ id, ...c }));
+export const hasPhoto = (id) => !!credits[id];

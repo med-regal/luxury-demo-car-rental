@@ -50,9 +50,8 @@ html{background:#0b0b0c;color:#f3ede2}body{margin:0}
   </form>
 </section>
 
-<div class="brands reveal" aria-label="Brands"><span>Dacia</span><span>Renault</span><span>Peugeot</span><span>Volkswagen</span><span>Hyundai</span><span>Cupra</span><span>BYD</span><span>BMW</span><span>Mercedes-Benz</span><span>Range Rover</span></div>
 <ul class="trust reveal" aria-label="Rental terms">
-  <li><b>From 300 MAD</b><span>per day, insurance included</span></li><li><b>Age 25+</b><span>licence held 2 years</span></li><li><b>0 hidden fees</b><span>insurance &amp; unlimited km*</span></li><li><b>Free change</b><span>up to 48h before pick-up</span></li>
+  <li><b>From 300 MAD</b><span>per day, insurance included</span></li><li><b>Age 25+</b><span>licence held 2 years</span></li><li><b>250 km / day</b><span>included in every rate</span></li><li><b>Free change</b><span>up to 48h before pick-up</span></li>
 </ul>
 
 <section class="section" id="fleet" aria-labelledby="fleetTitle">
@@ -77,14 +76,6 @@ html{background:#0b0b0c;color:#f3ede2}body{margin:0}
     <li class="reveal"><b>2</b><h3>Confirm</h3><p>Add a chauffeur or delivery, enter your details. Pay a refundable deposit at hand-over.</p></li>
     <li class="reveal"><b>3</b><h3>Drive</h3><p>Your car is delivered to the airport, hotel or marina — briefed, fuelled, immaculate.</p></li>
   </ol>
-</section>
-<section class="section dark" id="reviews">
-  <div class="section-head reveal"><p class="eyebrow">Rated 4.9 / 5 by 1,200+ drivers</p><h2>Trusted by <em>discerning</em> travellers</h2></div>
-  <div class="trio">
-    <figure class="rev reveal"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>The Huracán was waiting at Menara with a full tank and a bottle of water on ice. Flawless.</blockquote><figcaption>Karim B. · Marrakech</figcaption></figure>
-    <figure class="rev reveal"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>Booked in minutes, delivered to our riad. The chauffeur option made our wedding week effortless.</blockquote><figcaption>Sofia M. · Fès</figcaption></figure>
-    <figure class="rev reveal"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>Transparent pricing, no deposit games. The only rental company I recommend to clients.</blockquote><figcaption>J. Laurent · Casablanca</figcaption></figure>
-  </div>
 </section>
 <section class="section" id="faq">
   <div class="section-head reveal"><p class="eyebrow">Good to know</p><h2>Frequently asked</h2></div>
@@ -125,7 +116,6 @@ html{background:#0b0b0c;color:#f3ede2}body{margin:0}
 </section>
 </main>
 
-<form class="news" id="news"><label for="nl">Private offers &amp; new arrivals</label><div><input id="nl" type="email" placeholder="Your email" required autocomplete="email"><button class="btn btn-sm" type="submit">Subscribe</button></div><p class="ok" id="nlOk" hidden>Welcome — first offer on its way.</p></form>
 <details class="credits"><summary>Photo credits</summary><ul id="credits"></ul></details>
 <footer class="footer"><div>AURELIA<span class="muted"> Prestige Car Rental</span></div><div class="muted small">© 2026 Demo site · Prices indicative · <a href="#top">Back to top</a></div></footer>
 
@@ -136,12 +126,11 @@ html{background:#0b0b0c;color:#f3ede2}body{margin:0}
     <div id="bkBody"></div>
   </form>
 </dialog>
-<dialog id="inside" class="insidedlg" aria-label="Interior view">
-  <div class="in-wrap"><canvas id="cabin"></canvas><div class="in-ov" id="inOv"></div>
-    <div class="in-top"><div><p class="eyebrow" id="inCat"></p><h3 id="inName"></h3></div><button type="button" class="x" id="inClose" aria-label="Close">×</button></div>
-    <div class="in-info" id="inInfo">Drag to look around · tap a hotspot</div>
-    <div class="in-views"><button type="button" data-v="driver">Driver</button><button type="button" data-v="passenger">Passenger</button><button type="button" data-v="rear">Rear seats</button><button type="button" data-v="back">Look back</button></div>
-    <button class="btn in-book" type="button" id="inBook">Book this car</button>
+<dialog id="inside" class="insidedlg" aria-label="Interior">
+  <div class="in-wrap">
+    <button type="button" class="x" id="inClose" aria-label="Close">×</button>
+    <div id="inPic" class="in-pic"></div>
+    <div class="in-body"><p class="eyebrow" id="inCat"></p><h3 id="inName"></h3><ul class="in-feats" id="inFeats"></ul><div class="in-meta" id="inMeta"></div><button class="btn" type="button" id="inBook">Book this car</button></div>
   </div>
 </dialog>
 <a class="wa" href="https://wa.me/212500000000?text=Hello%20Aurelia%2C%20I%27d%20like%20to%20rent%20a%20car" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>

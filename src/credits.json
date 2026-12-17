@@ -268,5 +268,89 @@
    16,
    9
   ]
+ },
+ "int-clio5": {
+  "title": "2019 Renault Clio Iconic TCe 100 Interior.jpg",
+  "author": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2019_Renault_Clio_Iconic_TCe_100_Interior.jpg",
+  "widths": [
+   800,
+   1280
+  ],
+  "ratio": [
+   3,
+   2
+  ]
+ },
+ "int-duster": {
+  "title": "Dacia Duster III GIMS 2024 1X7A2290.jpg",
+  "author": "Alexander-93",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dacia_Duster_III_GIMS_2024_1X7A2290.jpg",
+  "widths": [
+   800,
+   1280
+  ],
+  "ratio": [
+   3,
+   2
+  ]
+ },
+ "int-seal": {
+  "title": "2024 BYD Seal Performance AWD in Aurora White 03.jpg",
+  "author": "MoCars",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:2024_BYD_Seal_Performance_AWD_in_Aurora_White_03.jpg",
+  "widths": [
+   800,
+   1280
+  ],
+  "ratio": [
+   3,
+   2
+  ]
+ },
+ "int-gclass": {
+  "title": "Mercedes-Benz G 400 d (W463) interior.jpg",
+  "author": "Tokumeigakarinoaoshima",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_G_400_d_(W463)_interior.jpg",
+  "widths": [
+   800,
+   1280
+  ],
+  "ratio": [
+   3,
+   2
+  ]
+ },
+ "int-aclass": {
+  "title": "Mercedes, Paris Motor Show 2018, Paris (1Y7A1901).jpg",
+  "author": "Matti Blume",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mercedes,_Paris_Motor_Show_2018,_Paris_(1Y7A1901).jpg",
+  "widths": [
+   800,
+   1280
+  ],
+  "ratio": [
+   3,
+   2
+  ]
+ },
+ "int-evoque": {
+  "title": "2019 Land Rover Range Rover Evoque D180 SE Interior.jpg",
+  "author": "Vauxford",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2019_Land_Rover_Range_Rover_Evoque_D180_SE_Interior.jpg",
+  "widths": [
+   800,
+   1280
+  ],
+  "ratio": [
+   3,
+   2
+  ]
  }
 }

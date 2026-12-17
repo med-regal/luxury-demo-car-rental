@@ -2,7 +2,8 @@ import '@fontsource/cormorant-garamond/latin-500.css';
 import '@fontsource-variable/inter/wght.css';
 import './style.css';
 import { cars, seedBookings, cities } from './data.js';
-import { photo, creditList } from './img.js';
+import { photo, creditList, hasPhoto } from './img.js';
+const hasInt = (id) => hasPhoto('int-' + id);
 
 const $ = (s, r = document) => r.querySelector(s);
 const eur = (n) => n.toLocaleString('en-US') + ' MAD';
@@ -37,7 +38,7 @@ function render() {
   $('#count').textContent = `${list.length} vehicle${list.length === 1 ? '' : 's'} · ${days()} day${days() > 1 ? 's' : ''}`;
   $('#grid').innerHTML = list.map((c) => {
     const ok = free(c);
-    return `<article class="card car reveal ${ok ? '' : 'unavail'}"><div class="pic">${photo(c.id, c.name)}<button type="button" class="inbtn" data-inside="${c.id}" aria-label="See inside ${c.name}">◉ See inside</button></div><div class="body"><div class="cat">${c.cat}</div><h3>${c.name}</h3>
+    return `<article class="card car reveal ${ok ? '' : 'unavail'}"><div class="pic">${photo(c.id, c.name)}${hasInt(c.id) ? `<button type="button" class="inbtn" data-inside="${c.id}" aria-label="See inside ${c.name}">See inside</button>` : ''}</div><div class="body"><div class="cat">${c.cat}</div><h3>${c.name}</h3>
     <ul class="spec"><li>${c.trans}</li><li>${c.fuel}</li><li>${c.seats} seats</li><li>${c.bags} bags</li></ul>
     <div class="row"><div class="price"><b>${eur(c.price)}</b> <span>/ day</span></div>${ok ? `<button class="btn btn-sm" data-book="${c.id}">Book</button>` : '<span class="tag">Unavailable</span>'}</div></div></article>`;
   }).join('') || '<p class="muted">No vehicle matches. Try widening your filters.</p>';
@@ -97,28 +98,22 @@ function renderAdmin() {
 $('#adminTable').addEventListener('change', (e) => { const b = bookings(); b[+e.target.dataset.i].status = e.target.value; save(b); });
 const route = () => { $('#admin').hidden = location.hash !== '#admin'; if (!$('#admin').hidden) { renderAdmin(); $('#admin').scrollIntoView(); } };
 addEventListener('hashchange', route); route(); observeReveals();
-$('#news').addEventListener('submit', (e) => { e.preventDefault(); $('#nlOk').hidden = false; e.target.reset(); });
 observeReveals();
 
-// ---------- Interior viewer (lazy 3D cabin) ----------
-const inside = $('#inside'); let cabin = null, insCar = null;
-async function openInside(car) {
-  insCar = car; $('#inName').textContent = car.name; $('#inCat').textContent = car.cat + ' · ' + car.seats + ' seats'; $('#inInfo').textContent = 'Loading cabin…';
+// ---------- Interior: real photo + equipment (only for cars with a real interior photo) ----------
+const inside = $('#inside'); let insCar = null;
+function openInside(car) {
+  insCar = car; const I = car.int;
+  $('#inName').textContent = car.name; $('#inCat').textContent = car.cat;
+  $('#inPic').innerHTML = photo('int-' + car.id, 'Interior of ' + car.name, '(max-width:900px) 96vw, 760px');
+  $('#inFeats').innerHTML = I.feats.map((f) => `<li>${f}</li>`).join('');
+  $('#inMeta').innerHTML = `<span>${I.screen}" ${I.ui}</span><span>${I.seatName}</span><span>${I.boot} L boot</span><span>${car.seats} seats</span>`;
   inside.showModal();
-  try {
-    const { openCabin } = await import('./interior.js');
-    cabin?.destroy();
-    cabin = openCabin($('#cabin'), car, $('#inOv'), (k, t) => { $('#inInfo').innerHTML = '<b></b><span></span>'; $('#inInfo').firstChild.textContent = k; $('#inInfo').lastChild.textContent = t; });
-    cabin.start(); $('#inInfo').textContent = 'Drag to look around · tap a hotspot';
-  } catch { $('#inInfo').textContent = '3D is not available on this device.'; }
 }
-function closeInside() { cabin?.destroy(); cabin = null; inside.close(); }
 $('#grid').addEventListener('click', (e) => { const b = e.target.closest('[data-inside]'); if (b) openInside(cars.find((c) => c.id === b.dataset.inside)); });
-$('#inClose').addEventListener('click', closeInside); inside.addEventListener('cancel', () => { cabin?.destroy(); cabin = null; });
-document.querySelector('.in-views').addEventListener('click', (e) => { const v = e.target.dataset.v; if (v) cabin?.view(v); });
-$('#inBook').addEventListener('click', () => { const c = insCar; closeInside(); if (free(c)) openBooking(c); });
-// Deep link: #inside-clio5 opens that car's cabin directly (handy for sharing demos)
-{ const m = location.hash.match(/^#inside-(\w+)/); const c = m && cars.find((x) => x.id === m[1]); if (c) openInside(c); }
+$('#inClose').addEventListener('click', () => inside.close());
+inside.addEventListener('click', (e) => { if (e.target === inside) inside.close(); });
+$('#inBook').addEventListener('click', () => { const c = insCar; inside.close(); if (free(c)) openBooking(c); });
 
 // ---------- Photo credits (free-licence images) ----------
 $('#credits').innerHTML = creditList().map((c) => `<li><a href="${c.page}" target="_blank" rel="noopener">${c.title.replace(/_/g, ' ').slice(0, 60)}</a> · ${c.author || 'Wikimedia Commons'} · ${c.license}</li>`).join('');
